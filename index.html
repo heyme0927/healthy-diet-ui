@@ -276,7 +276,19 @@ html{word-break:keep-all;overflow-wrap:normal}button{word-break:keep-all;white-s
 .quiz-nav button{padding:8px 10px;font-size:12px;min-height:34px}
 .quiz-nav button:disabled{opacity:.38;cursor:default}
 @container(max-width:570px){.home-overview{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><div id="app"></div><div class="disclaimer">포트폴리오 시안 · 예시 데이터 · 인포그래픽 원본의 컬러 방향 및 인물 일러스트 적용 · V9</div><script>
+
+/* Match the adjacent habit card without leaving empty space below the quiz. */
+.home-overview{align-items:stretch}
+.home-overview>.quiz-card{align-self:stretch;height:auto;min-height:0;display:grid;grid-template-rows:auto minmax(54px,1fr) auto minmax(66px,1fr) auto;gap:12px}
+.quiz-card .quiz-question{align-self:center;line-height:1.45;font-size:clamp(18px,2.7cqi,23px);margin:0;overflow-wrap:normal}
+.quiz-card .quiz-options{align-self:center;gap:10px}
+.quiz-card .quiz-options button{min-height:46px;font-size:20px;padding:11px 10px}
+.quiz-card>p{align-self:center;margin:0;line-height:1.55}
+.quiz-card>.quiz-feedback{align-self:center;padding:12px;font-size:14px}
+.quiz-card .quiz-nav{align-self:end;margin:0;gap:8px}
+.quiz-card .quiz-nav button{min-height:38px;padding:9px 12px}
+@container(max-width:570px){.home-overview>.quiz-card{grid-template-rows:auto auto auto auto auto;gap:13px}.quiz-card .quiz-question{min-height:0}.quiz-card>p{min-height:0}}
+</style></head><body><div id="app"></div><script>
 const root=document.querySelector('#app');let showIntro=true;
 const menus=['홈','식단','운동','습관','리포트'],eng=['HOME','FOOD','WORKOUT','HABITS','REPORT'],titles=['오늘도 건강한 하루!','균형 잡힌 식단','집에서 시작하는 운동','나의 건강 습관','건강한 변화의 기록'],habits=['충분한 수분','체력에 맞는 운동','규칙적인 수면','올바른 걷기'],workouts=['한발서기','훌라후프','짐볼 코어 운동','플랭크','윗몸 일으키기','런지'],effects=['균형·안정성','신체 활동','코어 운동','코어 안정화','복부 운동','하체 운동'];
 let page=0,day=1,modal='',water=1200,checks=[true,true,false,false],answer=null,period=0,meals=['식사 기록됨','식사 기록됨','',''],photos=['','','',''],sleep=7.5,weight='',journal='',selectedMeal=0,seconds=0,timer=null,oldWater=0,oldDone=0,oldSleep=0,activityDay=-1,notice='',motion='enter',waterGoal=1600,goalCustom=false,selectedWorkout=0;
