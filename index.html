@@ -229,7 +229,21 @@ html{word-break:keep-all;overflow-wrap:normal}button{word-break:keep-all;white-s
 @media(max-width:850px){.work-card{padding:13px 10px}.work-card h3{font-size:16px}.work-illustration{height:85px}.metric{min-height:125px}.metric .stat{font-size:clamp(18px,16cqi,30px)}}
 @media(max-width:560px){.water-row{grid-template-columns:1fr;gap:8px;text-align:center}.water-controls{justify-content:center}.bottle{height:120px;width:58px;padding-top:11px}.bottle-cap{width:26px;height:13px;left:16px}.bottle .water-cup{width:58px;height:109px;border-radius:14px}.goal-head{flex-wrap:wrap}.goal-head h3{font-size:13px}.goal-value-row strong{font-size:22px}.goal-value-row small{white-space:normal}.work-grid{gap:9px}.work-card{min-height:180px}.work-card h3{font-size:15px}.rule-grid .secondary{min-height:90px}.plate b{font-size:11px}.card h2{font-size:15px}.legend div{gap:7px}.metric .stat{font-size:clamp(19px,16cqi,30px)}}
 @media(prefers-reduced-motion:reduce){.work-illustration svg,.goal-progress span{animation:none!important;transition:none!important}}
-</style></head><body><div id="app"></div><div class="disclaimer">포트폴리오 시안 · 예시 데이터 · 인포그래픽 원본의 컬러 방향 및 인물 일러스트 적용 · V4</div><script>
+
+/* V7: original infographic artwork and plate proportions */
+.plate-visual{width:min(100%,220px);aspect-ratio:1;margin:16px auto 12px;display:grid;place-items:center}
+.plate-visual .plate{width:100%;height:100%;margin:0}
+.plate-visual .plate b{font-size:clamp(16px,2vw,24px);font-weight:800}
+.plate-original{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;filter:drop-shadow(0 5px 9px #17243536)}
+.plate-ratios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0 8px;text-align:center}
+.plate-ratios div{display:grid;gap:4px;justify-items:center;min-width:0}
+.plate-ratios strong{font-size:clamp(20px,2.8vw,28px);line-height:1;color:var(--orange);font-weight:800}
+.plate-ratios span{font-size:12px;color:var(--white);word-break:keep-all}
+.work-illustration.original-art{background:#344b60;border-color:#58768a}
+.work-illustration.original-art svg{width:90%;height:88%;max-width:200px;max-height:110px}
+.modal .work-illustration.original-art svg{max-width:260px;max-height:135px}
+@media(max-width:560px){.plate-ratios strong{font-size:20px}.plate-ratios span{font-size:11px}}
+</style></head><body><div id="app"></div><div class="disclaimer">포트폴리오 시안 · 예시 데이터 · 인포그래픽 원본의 컬러 방향 및 인물 일러스트 적용 · V7</div><script>
 const root=document.querySelector('#app');let showIntro=true;
 const menus=['홈','식단','운동','습관','리포트'],eng=['HOME','FOOD','WORKOUT','HABITS','REPORT'],titles=['오늘도 건강한 하루!','균형 잡힌 식단','집에서 시작하는 운동','나의 건강 습관','건강한 변화의 기록'],habits=['충분한 수분','체력에 맞는 운동','규칙적인 수면','올바른 걷기'],workouts=['한발서기','훌라후프','짐볼 코어 운동','플랭크','윗몸 일으키기','런지'],effects=['균형·안정성','신체 활동','코어 운동','코어 안정화','복부 운동','하체 운동'];
 let page=0,day=1,modal='',water=1200,checks=[true,true,false,false],answer=null,period=0,meals=['식사 기록됨','식사 기록됨','',''],photos=['','','',''],sleep=7.5,weight='',journal='',selectedMeal=0,seconds=0,timer=null,oldWater=0,oldDone=0,oldSleep=0,activityDay=-1,notice='',motion='enter',waterGoal=1600,goalCustom=false,selectedWorkout=0;
@@ -250,11 +264,16 @@ return '<div id="dashboard">'+week+'</div>'+grid('wide',hero+quiz)+grid('four',m
 }
 function food(){
 const log=card('<h2>오늘의 식사 기록</h2>'+['아침','점심','저녁','간식'].map((n,i)=>'<div class="line"><div style="display:flex;align-items:center;gap:10px">'+(photos[i]?'<img class="photo" alt="식사 사진" src="'+esc(photos[i])+'">':'')+'<div><b>'+n+'</b><p>'+esc(meals[i]||'아직 기록하지 않았어요')+'</p></div></div><button class="action" style="background:var(--orange)" data-meal="'+i+'">'+(meals[i]?'수정':'+ 추가')+'</button></div>').join(''));
-const plate=card('<h2>균형 잡힌 한 끼</h2><div class="plate"><b style="left:8%;top:45%">채소·과일</b><b style="right:9%;top:23%">통곡물</b><b style="right:9%;bottom:23%">단백질</b></div><p style="text-align:center">균형 잡힌 접시 구성 예시</p>');
+const plate=card('<h2>균형 잡힌 한 끼</h2><div class="plate-visual">'+(originalArtReady?plateOriginal():'<div class="plate"><b>50%</b><b>25%</b><b>25%</b></div>')+'</div><div class="plate-ratios"><div><strong>50%</strong><span>채소·과일</span></div><div><strong>25%</strong><span>통곡물</span></div><div><strong>25%</strong><span>단백질 식품</span></div></div><p style="text-align:center">균형 잡힌 접시 구성 예시</p>');
 const rule=card('<h2>요요 방지 식단 핵심 원칙</h2>'+grid('three rule-grid',['규칙적인 식사','균형 잡힌 한 끼','지속 가능한 식습관'].map((n,i)=>'<div class="secondary"><b>'+n+'</b><p style="margin-top:10px">'+['식사 시간 기록하기','다양한 식품군 살펴보기','나에게 맞는 습관 만들기'][i]+'</p></div>').join('')));
 return grid('wide',log+plate)+grid('',rule);
 }
 
+const originalArtPath='Untitled-1.webp';
+let originalArtReady=false;
+const workoutCropRects=[[135,426,292,164],[596,275,177,225],[808,460,245,132],[1286,252,285,108],[1316,509,208,145],[1667,446,184,198]];
+function plateOriginal(){return '<svg class="plate-original" viewBox="765 843 477 477" role="img" aria-label="원본 음식 일러스트 접시: 채소·과일 50%, 통곡물 25%, 단백질 식품 25%"><defs><clipPath id="food-plate-crop"><circle cx="1003.5" cy="1081.5" r="238.5"/></clipPath></defs><image href="'+originalArtPath+'" width="2048" height="1574" preserveAspectRatio="none" clip-path="url(#food-plate-crop)"/></svg>'}
+function originalExerciseArt(i,detail=false){const r=workoutCropRects[i];const id='original-exercise-'+i+'-'+(detail?'detail':'card');return '<div class="work-illustration original-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="'+r.join(' ')+'" role="img" aria-label="'+workouts[i]+' 원본 일러스트"><defs><filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .75 0 0 0 0 .88 0 0 0 0 .94 -4 0 0 0 3.86"/></filter></defs><image href="'+originalArtPath+'" width="2048" height="1574" preserveAspectRatio="none" filter="url(#'+id+')"/></svg></div>'}
 const figureParts=[
 '<circle cx="81" cy="18" r="9"/><path d="M81 31L81 58M80 37L51 44L24 39M82 37L110 44L136 39M80 58L81 82L87 94M82 59L107 70L85 79"/>',
 '<ellipse cx="80" cy="51" rx="44" ry="13" fill="none" stroke="#ed8249" stroke-width="3"/><circle cx="80" cy="15" r="9"/><path d="M80 29L82 58M79 35L54 46L41 30M83 35L105 45L119 29M81 58L62 77L58 94M82 58L102 77L107 94"/>',
@@ -263,7 +282,7 @@ const figureParts=[
 '<path d="M12 94H148" stroke="#83a4ba" stroke-width="2"/><circle cx="54" cy="35" r="9"/><path d="M60 45L70 63L85 75M66 52L89 47L105 56M85 75L110 59L128 84L143 88M84 76L108 65L122 90"/>',
 '<path d="M12 94H148" stroke="#83a4ba" stroke-width="2"/><circle cx="79" cy="15" r="9"/><path d="M79 29L80 55M79 36L62 46L44 42M81 36L99 46L115 39M80 55L110 62L109 88L129 91M80 55L55 75L32 88L18 88"/>'
 ];
-function exerciseArt(i){const art=figureParts[i].replace(/<path /g,'<path fill="none" ').replace(/<circle[^>]*\/>/g,m=>m.includes("stroke-width")?m:m.replace('/>',' stroke-width="0"/>'));return '<div class="work-illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="'+workouts[i]+' 동작 일러스트"><g fill="currentColor" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg></div>'}
+function exerciseArt(i,detail=false){if(originalArtReady)return originalExerciseArt(i,detail);const art=figureParts[i].replace(/<path /g,'<path fill="none" ').replace(/<circle[^>]*\/>/g,m=>m.includes("stroke-width")?m:m.replace('/>',' stroke-width="0"/>'));return '<div class="work-illustration"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="'+workouts[i]+' 동작 일러스트"><g fill="currentColor" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg></div>'}
 function workout(){
 const metrics=stat('걸음 수','4,820','걸음','green','오늘의 활동')+stat('걷기 거리','3.2','km','blue','오늘의 활동')+stat('운동 시간','25','분','orange','오늘의 활동');
 const chart=card('<h2>주간 활동 기록</h2><div class="barplot">'+[38,67,42,71,60,88,49].map((v,i)=>'<button aria-label="'+['월','화','수','목','금','토','일'][i]+'요일 활동 기록" data-activity="'+i+'" class="'+(activityDay===i?'selected':'')+'" style="height:'+v+'%"></button>').join('')+'</div><div class="barlabels">'+['월','화','수','목','금','토','일'].map(d=>'<span>'+d+'</span>').join('')+'</div><p style="margin-top:10px">'+(activityDay<0?'막대를 눌러 날짜별 예시 활동 기록을 확인해 보세요.':['월','화','수','목','금','토','일'][activityDay]+'요일 활동 · '+[15,24,16,25,22,32,18][activityDay]+'분')+'</p>');
@@ -295,7 +314,7 @@ else if(modal==='수면')body='<label for="sleepval">수면 시간 (시간)</lab
 else if(modal==='체중')body='<p>선택적으로 기록할 수 있어요.</p><label for="weightval">체중 (kg)</label><input id="weightval" type="number" min="0" step=".1" value="'+esc(weight)+'">'+btn('저장하기','data-save="weight"');
 else if(modal==='일기')body='<label for="journalval">오늘의 컨디션</label><textarea id="journalval" rows="4" placeholder="오늘의 기분과 건강 습관">'+esc(journal)+'</textarea>'+btn('저장하기','data-save="journal"');
 else if(modal==='식사 기록')body='<label for="mealval">음식 이름</label><input id="mealval" placeholder="오늘 먹은 음식" value="'+esc(meals[selectedMeal]||'')+'"><label for="photoval">음식 사진 (선택)</label><input id="photoval" type="file" accept="image/*"><p>사진은 현재 미리보기에서만 사용되며 서버에 전송되지 않습니다.</p>'+btn('기록 완료','data-save="meal"');
-else if(modal.startsWith('운동:'))body=exerciseArt(selectedWorkout)+'<div class="timer-face '+(timer?'running':'')+'" id="timerclock">'+Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0')+'</div>'+btn('시작','data-timer="start"')+' '+btn('정지','data-timer="stop"','secondary')+' '+btn('초기화','data-timer="reset"','secondary');
+else if(modal.startsWith('운동:'))body=exerciseArt(selectedWorkout,true)+'<div class="timer-face '+(timer?'running':'')+'" id="timerclock">'+Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0')+'</div>'+btn('시작','data-timer="start"')+' '+btn('정지','data-timer="stop"','secondary')+' '+btn('초기화','data-timer="reset"','secondary');
 else body='<p>'+esc(info[modal]||'건강 정보')+'</p>';
 return '<div class="shade"><section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(modal)+'"><div class="modal-head"><h2>'+esc(modal.replace('운동: ',''))+'</h2>'+btn('×','data-close="1" aria-label="닫기"','secondary')+'</div>'+body+'</section></div>';
 }
@@ -341,4 +360,7 @@ render(reason);
 root.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.metric-link')){e.preventDefault();e.target.click()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)close()});
 render();
+const originalArtProbe=new Image();
+originalArtProbe.onload=()=>{originalArtReady=true;if(!showIntro&&(page===1||page===2))render('change')};
+originalArtProbe.src=originalArtPath;
 </script></body></html>
